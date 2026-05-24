@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Demand Planning Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 220px;
+            background-color: #f2f2f2;
+            padding: 20px;
+            height: 100vh;
+        }
+
+        .sidebar h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            text-align: left;
+            border: none;
+            background-color: #fff;
+            cursor: pointer;
+        }
+
+        .main {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .filters select, .filters button {
+            padding: 8px;
+        }
+
+        .forecast-section {
+            margin-bottom: 30px;
+        }
+
+        .forecast-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .forecast-table th, .forecast-table td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .forecast-buttons {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .forecast-buttons form button {
+            padding: 10px 20px;
+            background-color: #008CBA;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .forecast-buttons form button:hover {
+            background-color: #005f7a;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>inventrax</h2>
+        <button>Master Data</button>
+        <button>Customer</button>
+        <button>Material</button>
+        <button>Supplier</button>
+        <button>Tenant</button>
+        <button>Orders</button>
+        <button>Inward Orders</button>
+        <button>Outward Orders</button>
+        <button>Demand Forecast</button>
+        <button onclick="window.location.href='{% url 'weekly-forecast' %}'">Forecast by SKU</button>
+        <button>Forecast by Region</button>
+        <button>Forecast by Customer</button>
+    </div>
+
+    <div class="main">
+        <h1>Demand Planning Page</h1>
+
+        <div class="filters">
+            <select>
+                <option>Forecast Model</option>
+            </select>
+            <select>
+                <option>SKU</option>
+            </select>
+            <select>
+                <option>Time Period</option>
+            </select>
+        </div>
+
+        <div class="forecast-buttons">
+            <form method="get" action="/forecast/monthly/">
+                <button type="submit">Monthly Forecast</button>
+            </form>
+            <form method="get" action="/forecast/weekly/">
+                <button type="submit">Weekly Forecast</button>
+            </form>
+        </div>
+
+        <div class="forecast-section">
+            <h2>Forecast Data</h2>
+            <table class="forecast-table">
+                <thead>
+                    <tr>
+                        <th>SKU</th>
+                        <th>Time Period</th>
+                        <th>Type</th>
+                        <th>Jan</th>
+                        <th>Feb</th>
+                        <th>Mar</th>
+                        <th>Apr</th>
+                        <th>May</th>
+                        <th>Jun</th>
+                        <th>Jul</th>
+                        <th>Aug</th>
+                        <th>Sep</th>
+                        <th>Oct</th>
+                        <th>Nov</th>
+                        <th>Dec</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>SKU1</td>
+                        <td>Monthly</td>
+                        <td>Actual Forecast</td>
+                        <td>23000</td><td>22000</td><td>21000</td><td>18000</td><td>27000</td><td>17000</td><td>36000</td><td>26000</td><td>23000</td><td>34000</td><td>22000</td><td>36000</td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td>Adjust Forecast</td>
+                        <td>0</td><td>24000</td><td>0</td><td>0</td><td>0</td><td>26000</td><td>27000</td><td>0</td><td>0</td><td>0</td><td>0</td><td>30000</td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td>Final Forecast</td>
+                        <td>23000</td><td>24000</td><td>21000</td><td>18000</td><td>27000</td><td>26000</td><td>27000</td><td>26000</td><td>23000</td><td>34000</td><td>22000</td><td>30000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

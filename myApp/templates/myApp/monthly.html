@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Monthly Forecast</title>
+</head>
+<body>
+    <h1>Monthly Forecast Page</h1>
+    <table border="1">
+        <tr><th>SKU</th><th>Time Period</th><th>Type</th>
+            <th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th>
+            <th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th>
+        </tr>
+        <tr><td>SKU1</td><td>Monthly</td><td>Actual</td>
+            <td>23000</td><td>22000</td><td>21000</td><td>18000</td><td>27000</td><td>17000</td>
+            <td>36000</td><td>26000</td><td>23000</td><td>34000</td><td>22000</td><td>36000</td>
+        </tr>
+        <tr><td></td><td></td><td>Adjust</td>
+            <td>0</td><td>24000</td><td>0</td><td>0</td><td>0</td><td>26000</td>
+            <td>27000</td><td>0</td><td>0</td><td>0</td><td>0</td><td>30000</td>
+        </tr>
+        <tr><td></td><td></td><td>Final</td>
+            <td>23000</td><td>24000</td><td>21000</td><td>18000</td><td>27000</td><td>26000</td>
+            <td>27000</td><td>26000</td><td>23000</td><td>34000</td><td>22000</td><td>30000</td>
+        </tr>
+    </table>
+
+    <h2>Forecast Graph</h2>
+    <img src="data:image/png;base64,{{ graph }}" alt="Monthly Forecast Graph" />
+
+    <h3>KPIs</h3>
+    <p><strong>MAPE:</strong> {{ mape }}%</p>
+    <p><strong>MAE:</strong> {{ mae }}</p>
+    <p><strong>MSE:</strong> {{ mse }}</p>
+</body>
+</html>

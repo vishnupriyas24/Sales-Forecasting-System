@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weekly Forecast</title>
+</head>
+<body>
+    <h1>Weekly Forecast Page</h1>
+    <table border="1">
+        <tr><th>SKU</th><th>Time Period</th><th>Type</th><th>W1</th><th>W2</th><th>W3</th><th>W4</th></tr>
+        <tr><td>SKU1</td><td>Weekly</td><td>Actual</td><td>5200</td><td>4800</td><td>5100</td><td>4700</td></tr>
+        <tr><td></td><td></td><td>Adjust</td><td>0</td><td>200</td><td>100</td><td>300</td></tr>
+        <tr><td></td><td></td><td>Final</td><td>5200</td><td>5000</td><td>5200</td><td>5000</td></tr>
+    </table>
+
+    <h2>Forecast Graph</h2>
+    <img src="data:image/png;base64,{{ graph }}" alt="Weekly Forecast Graph" />
+
+    <h3>KPIs</h3>
+    <p><strong>MAPE:</strong> {{ mape }}%</p>
+    <p><strong>MAE:</strong> {{ mae }}</p>
+    <p><strong>MSE:</strong> {{ mse }}</p>
+</body>
+</html>
